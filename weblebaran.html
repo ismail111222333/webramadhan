@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Berkah Ramadhan & Lebaran 1447 H | Portal Kegiatan</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ramadan-green: #1f7a5a;
+      --ramadan-gold: #e9b741;
+      --ramadan-cream: #fff8ed;
+      --ramadan-sand: #f4e1c1;
+      --ramadan-maroon: #9e2a2f;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fffbf5 0%, #fef7e8 100%);
+      color: #2c2b28;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .arabic-font {
+      font-family: 'Amiri', serif;
+    }
+    .navbar {
+      background: rgba(255, 248, 235, 0.96) !important;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border-bottom: 2px solid var(--ramadan-gold);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--ramadan-green) !important;
+      letter-spacing: -0.5px;
+    }
+    .navbar-brand i {
+      color: var(--ramadan-gold);
+      font-size: 1.8rem;
+      margin-right: 6px;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #3e3a35 !important;
+      transition: 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--ramadan-green) !important;
+      border-bottom: 2px solid var(--ramadan-gold);
+    }
+    .hero-section {
+      background: linear-gradient(120deg, #e6f4ea 0%, #f9efda 100%);
+      border-radius: 0 0 50px 50px;
+      padding: 3rem 0 4rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: "☪";
+      font-size: 220px;
+      opacity: 0.06;
+      position: absolute;
+      bottom: -40px;
+      right: -20px;
+      font-family: monospace;
+      pointer-events: none;
+    }
+    .countdown-card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      border: 1px solid rgba(233, 183, 65, 0.3);
+    }
+    .timer-box {
+      background: #1f7a5a10;
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+    .timer-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--ramadan-green);
+      line-height: 1.1;
+      font-family: 'Inter', monospace;
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      color: #2c5a42;
+      letter-spacing: -0.3px;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: var(--ramadan-gold);
+      border-radius: 4px;
+    }
+    .card-activity {
+      border: none;
+      border-radius: 28px;
+      background: white;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      height: 100%;
+      border: 1px solid #f9e6c2;
+    }
+    .card-activity:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(31, 122, 90, 0.2);
+      border-color: var(--ramadan-gold);
+    }
+    .icon-circle {
+      width: 70px;
+      height: 70px;
+      background: #fef1df;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      color: var(--ramadan-green);
+      transition: 0.2s;
+    }
+    .card-activity:hover .icon-circle {
+      background: var(--ramadan-green);
+      color: white;
+    }
+    .btn-outline-ramadan {
+      border: 2px solid var(--ramadan-green);
+      color: var(--ramadan-green);
+      border-radius: 40px;
+      padding: 0.4rem 1.4rem;
+      font-weight: 600;
+    }
+    .btn-outline-ramadan:hover {
+      background: var(--ramadan-green);
+      color: white;
+    }
+    .schedule-table th {
+      background: #e9dbbc;
+      color: #2a5a42;
+      font-weight: 700;
+    }
+    .footer {
+      background: #1e3529;
+      color: #e2dbc9;
+      border-top: 5px solid var(--ramadan-gold);
+    }
+    .footer a {
+      color: #f7d98c;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: white;
+    }
+    .bg-soft-gold {
+      background: #fffbee;
+    }
+    @media (max-width: 768px) {
+      .timer-number {
+        font-size: 1.8rem;
+      }
+      .hero-section {
+        padding: 2rem 0 2.5rem;
+      }
+      .icon-circle {
+        width: 55px;
+        height: 55px;
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar sticky -->
+<nav class="navbar navbar-expand-lg sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-moon-stars-fill"></i> Berkah<span style="color:#e9b741;">Ramadhan</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ramadan-kegiatan">Kegiatan Ramadhan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lebaran-kegiatan">Kegiatan Lebaran</a></li>
+        <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal Harian</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section + Countdown -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 text-center text-lg-start">
+        <span class="badge bg-warning bg-opacity-25 text-dark px-3 py-2 rounded-pill mb-3"><i class="bi bi-calendar-heart"></i> 1447 H / 2026 M</span>
+        <h1 class="display-4 fw-bold" style="color: #1f5e46;">Kegiatan Penuh Berkah<br>Ramadhan & Idul Fitri</h1>
+        <p class="lead mt-3">Tingkatkan ibadah, pererat silaturahmi, dan rangkul kebahagiaan bersama keluarga. Portal inspirasi kegiatan untuk bulan suci dan hari kemenangan.</p>
+        <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start">
+          <a href="#ramadan-kegiatan" class="btn btn-success px-4 py-2 rounded-pill" style="background:#1f7a5a; border:none;">Jelajahi Kegiatan <i class="bi bi-arrow-right"></i></a>
+          <a href="#jadwal" class="btn btn-outline-dark rounded-pill px-4 py-2">Jadwal Ibadah</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="countdown-card">
+          <div class="text-center mb-2">
+            <i class="bi bi-calendar-check fs-3 text-success"></i>
+            <h5 class="mt-2 fw-semibold">⏳ Menuju Hari Kemenangan (1 Syawal 1447 H)</h5>
+          </div>
+          <div class="row text-center g-2" id="countdown-timer">
+            <div class="col-3">
+              <div class="timer-box"><div class="timer-number" id="days">00</div><div class="small fw-semibold">Hari</div></div>
+            </div>
+            <div class="col-3">
+              <div class="timer-box"><div class="timer-number" id="hours">00</div><div class="small fw-semibold">Jam</div></div>
+            </div>
+            <div class="col-3">
+              <div class="timer-box"><div class="timer-number" id="minutes">00</div><div class="small fw-semibold">Menit</div></div>
+            </div>
+            <div class="col-3">
+              <div class="timer-box"><div class="timer-number" id="seconds">00</div><div class="small fw-semibold">Detik</div></div>
+            </div>
+          </div>
+          <p class="mt-3 text-muted small text-center mb-0">✨ "Ramadhan adalah bulan ampunan, Lebaran adalah kemenangan hati" ✨</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container mb-5">
+  <!-- KEGIATAN RAMADHAN -->
+  <section id="ramadan-kegiatan" class="mt-5 pt-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <h2 class="section-title"><i class="bi bi-moon-stars me-2"></i> Kegiatan Selama Ramadhan</h2>
+      <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">Amalan Sunnah & Utama</span>
+    </div>
+    <div class="row g-4 mt-2">
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-brightness-alt-high"></i></div>
+          <h4>Sahur bersama keluarga</h4>
+          <p class="text-muted">Bangun malam untuk makan sahur yang penuh berkah, perbanyak doa dan niat puasa. Momentum kebersamaan sebelum imsak.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-clock"></i> Pukul 03.00 - 04.15</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-book-half"></i></div>
+          <h4>Tadarus Al-Qur'an</h4>
+          <p class="text-muted">Mengkhatamkan Al-Qur'an 30 juz selama Ramadhan, 1 juz per hari. Bertadarus bersama keluarga atau di masjid.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-journal-bookmark-fill"></i> 1 Juz/hari</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-mosque"></i></div>
+          <h4>Shalat Tarawih & Witir</h4>
+          <p class="text-muted">Shalat malam yang hanya ada di bulan Ramadhan, dikerjakan secara berjamaah. Pahala berlipat, hati lebih tenang.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-people-fill"></i> Berjamaah di masjid</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-gift-fill"></i></div>
+          <h4>Berbagi Takjil & Buka Puasa</h4>
+          <p class="text-muted">Memberi makanan berbuka kepada orang berpuasa, mendapatkan pahala seperti orang yang berpuasa. Berbagi kebahagiaan.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-heart"></i> Sedekah jariyah</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-piggy-bank-fill"></i></div>
+          <h4>Sedekah & Infak</h4>
+          <p class="text-muted">Memperbanyak sedekah karena pahala dilipatgandakan. Dukung anak yatim, dhuafa, dan masjid sekitar.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-coin"></i> Berlipat ganda</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-eyeglasses"></i></div>
+          <h4>Itikaf 10 Hari Terakhir</h4>
+          <p class="text-muted">Berdiam diri di masjid untuk beribadah, mencari Lailatul Qadar, memperbanyak doa dan dzikir.</p>
+          <span class="badge bg-light text-dark mt-2"><i class="bi bi-stars"></i> Malam Lailatul Qadar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEGIATAN LEBARAN -->
+  <section id="lebaran-kegiatan" class="mt-5 pt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <h2 class="section-title"><i class="bi bi-calendar-heart-fill me-2"></i> Tradisi & Kegiatan Lebaran</h2>
+      <span class="badge bg-warning bg-opacity-25 text-dark px-3 py-2 rounded-pill">Idul Fitri 1447 H</span>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-sun"></i></div>
+          <h4>Shalat Idul Fitri</h4>
+          <p class="text-muted">Shalat sunnah dua rakaat menandakan berakhirnya Ramadhan, dilaksanakan secara berjamaah di lapangan atau masjid.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-cash-stack"></i></div>
+          <h4>Zakat Fitrah</h4>
+          <p class="text-muted">Membersihkan harta dan jiwa, wajib dikeluarkan sebelum shalat Id. Beras atau uang untuk fakir miskin.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-people-fill"></i></div>
+          <h4>Silaturahmi & Halal Bihalal</h4>
+          <p class="text-muted">Mengunjungi keluarga, tetangga, dan kerabat. Saling memaafkan, mempererat ukhuwah Islamiyah.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-cup-straw"></i></div>
+          <h4>Hidangan Khas: Ketupat & Opor</h4>
+          <p class="text-muted">Tradisi kuliner Nusantara, ketupat sayur, opor ayam, dan rendang sebagai simbol kemenangan.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-envelope-paper-fill"></i></div>
+          <h4>THR & Bingkisan Lebaran</h4>
+          <p class="text-muted">Memberikan tunjangan atau hadiah kepada anak-anak, keponakan, dan kerabat sebagai bentuk kasih sayang.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-activity p-4">
+          <div class="icon-circle"><i class="bi bi-camera-reels-fill"></i></div>
+          <h4>Foto Keluarga & Open House</h4>
+          <p class="text-muted">Mengabadikan momen kebersamaan, mengundang tetangga dan sahabat untuk saling berkunjung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL HARIAN SELAMA RAMADHAN -->
+  <section id="jadwal" class="mt-5 pt-4">
+    <div class="bg-soft-gold p-4 rounded-4 shadow-sm">
+      <h2 class="section-title mb-4"><i class="bi bi-table"></i> Jadwal Kegiatan Harian Ramadhan</h2>
+      <p class="text-secondary mb-3">✨ Contoh jadwal ibadah dan aktivitas harian untuk memaksimalkan produktivitas selama Ramadhan. (Waktu menyesuaikan wilayah masing-masing)</p>
+      <div class="table-responsive">
+        <table class="table table-bordered schedule-table align-middle">
+          <thead>
+            <tr><th>Waktu</th><th>Kegiatan</th><th>Catatan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>03.00 - 03.45</td><td><i class="bi bi-moon-fill me-1"></i> Sahur & Doa</td><td>Makan sahur penuh keberkahan</td></tr>
+            <tr><td>04.15</td><td><i class="bi bi-stopwatch"></i> Imsak</td><td>Berhenti makan, perbanyak istighfar</td></tr>
+            <tr><td>04.30 - 05.00</td><td><i class="bi bi-sunrise-fill"></i> Shalat Subuh & Dzikir</td><td>Baca Al-Matsurat</td></tr>
+            <tr><td>05.00 - 11.30</td><td><i class="bi bi-briefcase"></i> Aktivitas / Bekerja / Sekolah</td><td>Perbanyak sedekah & jaga lisan</td></tr>
+            <tr><td>11.30 - 13.00</td><td><i class="bi bi-book"></i> Tilawah Qur'an / Istirahat</td><td>Setor hafalan atau tadarus</td></tr>
+            <tr><td>13.00 - 15.30</td><td><i class="bi bi-activity"></i> Produktif / Ngabuburit</td><td>Menyiapkan takjil, kajian online</td></tr>
+            <tr><td>15.30 - 17.30</td><td><i class="bi bi-mic"></i> Kultum / Dzikir Sore</td><td>Persiapan buka puasa</td></tr>
+            <tr><td>17.45 (Maghrib)</td><td><i class="bi bi-brightness-alt-high"></i> Berbuka Puasa & Maghrib</td><td>Doa buka puasa, kurma & air putih</td></tr>
+            <tr><td>18.30 - 19.00</td><td><i class="bi bi-egg-fried"></i> Makan malam ringan</td><td>Jangan berlebihan</td></tr>
+            <tr><td>19.30 - 20.30</td><td><i class="bi bi-mosque"></i> Isya & Tarawih berjamaah</td><td>8 atau 20 rakaat + witir</td></tr>
+            <tr><td>20.30 - 21.30</td><td><i class="bi bi-chat-dots"></i> Kajian / Tadarus malam</td><td>Meningkatkan ilmu agama</td></tr>
+            <tr><td>21.30 - 03.00</td><td><i class="bi bi-moon"></i> Istirahat / Qiyamul Lail</td><td>Shalat malam di sepertiga malam</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-warning mt-3 d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-info-circle-fill fs-5"></i> 
+        <span>Jadwal bisa disesuaikan dengan adzan setempat. Perbanyak istighfar dan doa di bulan suci.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Produktif Ramadhan + quote -->
+  <section class="mt-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="p-4 h-100 bg-white rounded-4 shadow-sm border-start border-4 border-success">
+          <i class="bi bi-stars fs-2 text-success"></i>
+          <h4 class="mt-2 fw-bold">💡 Tips Produktif di Bulan Ramadhan</h4>
+          <ul class="mt-3 list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Atur tidur dengan pola power nap</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Target harian: 1 juz + sedekah harian</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Kurangi gawai, perbanyak dzikir</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Siapkan menu sahur bergizi seimbang</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Manfaatkan waktu ngabuburit untuk kajian online</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 h-100 bg-white rounded-4 shadow-sm border-start border-4 border-warning">
+          <i class="bi bi-chat-right-quote-fill fs-2 text-warning"></i>
+          <h4 class="mt-2 fw-bold">Hadits & Motivasi</h4>
+          <p class="fst-italic mt-3 fs-5">"Barangsiapa yang berpuasa Ramadhan karena iman dan mengharap pahala, maka dosa-dosanya yang telah lalu akan diampuni." (HR. Bukhari & Muslim)</p>
+          <hr>
+          <p class="mb-0">"Selamat hari raya, mohon maaf lahir dan batin. Kembali ke fitri, sucikan hati dan jiwa."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer pt-5 pb-4 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-moon-stars-fill fs-2 text-warning"></i>
+          <span class="fs-3 fw-bold text-white">BerkahRamadhan</span>
+        </div>
+        <p>Portal inspirasi kegiatan Ramadhan & Idul Fitri. Mari maksimalkan ibadah, pererat silaturahmi, dan tebar kebaikan.</p>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-warning mb-3">Navigasi Cepat</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="text-light-emphasis">Beranda</a></li>
+          <li><a href="#ramadan-kegiatan" class="text-light-emphasis">Kegiatan Ramadhan</a></li>
+          <li><a href="#lebaran-kegiatan" class="text-light-emphasis">Kegiatan Lebaran</a></li>
+          <li><a href="#jadwal" class="text-light-emphasis">Jadwal Harian</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-warning mb-3">Ikuti Kami</h5>
+        <div class="d-flex gap-3 fs-4">
+          <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+        <p class="mt-3 small">📅 Ramadhan 1447 H / 2026 M <br>🌙 Mari sambut dengan hati bersih.</p>
+      </div>
+    </div>
+    <hr class="bg-secondary mt-4">
+    <div class="text-center pt-2 small">
+      &copy; 2026 BerkahRamadhan | Website kegiatan berbasis Bootstrap | Selamat beribadah & Lebaran penuh makna
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Countdown to Lebaran (1 Syawal 1447 H) ~ diperkirakan 20 Maret 2026
+  // Set target: 20 Maret 2026, 00:00:00 (waktu lokal)
+  const lebaranDate = new Date(2026, 2, 20, 0, 0, 0); // bulan index 2 = Maret
+  
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = lebaranDate - now;
+    
+    if (distance < 0) {
+      // Jika sudah lewat tanggal lebaran
+      document.getElementById('days').innerHTML = '00';
+      document.getElementById('hours').innerHTML = '00';
+      document.getElementById('minutes').innerHTML = '00';
+      document.getElementById('seconds').innerHTML = '00';
+      document.querySelector('.countdown-card h5').innerHTML = '🎉 Selamat Hari Raya Idul Fitri 1447 H 🎉';
+      document.querySelector('.countdown-card h5').classList.add('text-success', 'fw-bold');
+      return;
+    }
+    
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (86400000)) / (3600000));
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+    
+    document.getElementById('days').innerHTML = days < 10 ? '0' + days : days;
+    document.getElementById('hours').innerHTML = hours < 10 ? '0' + hours : hours;
+    document.getElementById('minutes').innerHTML = minutes < 10 ? '0' + minutes : minutes;
+    document.getElementById('seconds').innerHTML = seconds < 10 ? '0' + seconds : seconds;
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  
+  // Smooth scroll untuk nav links (opsional)
+  document.querySelectorAll('.nav-link').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId && targetId !== '#') {
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // update active class sederhana
+          document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+          this.classList.add('active');
+        }
+      }
+    });
+  });
+  
+  // Active link update saat scroll (basic)
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if(pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === '#'+current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
